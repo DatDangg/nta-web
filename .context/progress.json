@@ -1,13 +1,13 @@
 {
   "mode": "feature",
   "activeWorkItem": {
-    "type": "feature",
-    "slug": "ja-case-studies-copy-polish",
+    "type": "bug",
+    "slug": "products-card-layout-overlap",
     "phaseTask": "closed",
     "step": "done",
     "status": "done",
     "journal": null,
-    "note": "CR-046 đóng 2026-11-09: sửa 4 bản ghi ja trên DB prod (v2, backup ops-cr046-ja-copy-20261109T082252Z.dump), revalidate, verify live PASS. Không bump spec."
+    "note": "CR-047 đóng 2026-12-09: lưới /products 3 cột đều + tách ảnh điện thoại khỏi cột chữ. Reviewer PASS, không bump spec."
   },
   "features": [
     {
@@ -1894,6 +1894,26 @@
       },
       "scopeVersion": 51,
       "doneAt": "2026-10-15"
+    },
+    {
+      "slug": "products-card-layout-overlap",
+      "title": "Trang Sản phẩm: thẻ thứ 3 nằm cột hẹp + ảnh điện thoại che chữ mô tả",
+      "status": "done",
+      "changeFile": "spec/changes/archive/2026-12-09-products-card-layout-overlap.md",
+      "classification": "BUG (UI layout)",
+      "related": "CR-047",
+      "tasks": {
+        "phase-1-task-01": "done"
+      },
+      "attempt": 0,
+      "updatedAt": "2026-12-09",
+      "reviewer": {
+        "verdict": "PASS",
+        "level": "NORMAL",
+        "round": 1,
+        "report": ".context/review-reports/bug-products-card-layout-overlap-phase-1-task-01-round-1-review.md"
+      },
+      "doneAt": "2026-12-09"
     }
   ]
 }

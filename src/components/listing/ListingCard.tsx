@@ -18,7 +18,7 @@ const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:o
 function CardMedia({ media, glow }: { media: ListingMedia; glow: string }) {
   if (media.kind === 'phone') {
     return (
-      <div className="relative mx-auto -mb-24 mt-2 w-[50%] max-w-[200px] sm:absolute sm:right-[5%] sm:top-[6%] sm:mx-0 sm:mb-0 sm:mt-0 sm:w-[37%] sm:max-w-[210px]">
+      <div className="relative mx-auto -mb-24 mt-2 w-[50%] max-w-[200px] sm:absolute sm:right-[4%] sm:top-[6%] sm:mx-0 sm:mb-0 sm:mt-0 sm:w-[32%] sm:max-w-[190px]">
         <div aria-hidden="true" className={`absolute -inset-6 -z-10 rounded-full opacity-40 blur-3xl ${glow}`} />
         <div className="rotate-[5deg] rounded-[34px] bg-[#1d1d1f] p-[5px] shadow-[0_30px_50px_-20px_rgb(20_20_40/0.55)] transition-transform duration-slow ease-out-expo group-hover:rotate-[3deg] group-hover:-translate-y-1">
           <div className="relative aspect-[9/18.5] overflow-hidden rounded-[29px] bg-black">
@@ -73,7 +73,7 @@ export function ListingCard({ item, style }: { item: ListingItem; style?: CSSPro
       style={style}
     >
       {isPhoto && item.media && <CardMedia glow={theme.glow} media={item.media} />}
-      <div className={`relative z-10 flex flex-1 flex-col p-6 sm:p-7 ${hasMedia && !isPhoto ? (item.media?.kind === 'phone' ? 'sm:max-w-[64%]' : 'sm:max-w-[50%]') : ''}`}>
+      <div className={`relative z-10 flex flex-1 flex-col p-6 sm:p-7 ${hasMedia && !isPhoto ? (item.media?.kind === 'phone' ? 'sm:max-w-[60%]' : 'sm:max-w-[50%]') : ''}`}>
         <div className="flex flex-wrap items-center gap-3">
           <span aria-hidden="true" className={`flex size-14 shrink-0 items-center justify-center rounded-[18px] text-white ring-1 ring-white/40 ${theme.tile}`}>
             <ListingIcon className="size-7" name={item.icon} strokeWidth={2} />

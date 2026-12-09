@@ -12,7 +12,7 @@ interface ListingExplorerProps {
   labels: ListingLabels;
   cta?: ListingCta;
   /**
-   * `3` — 2 thẻ lớn + thẻ CTA hẹp trên 1 hàng (ảnh mẫu, trang sản phẩm / case study).
+   * `3` — lưới 3 cột đều ở lg (trang sản phẩm); thẻ CTA lấp ô trống cuối hoặc xuống hàng mới.
    * `2` — lưới 2 cột (trang giải pháp, ảnh giao diện ngang); CTA tràn 2 cột khi số thẻ chẵn.
    */
   columns?: 2 | 3;
@@ -56,7 +56,7 @@ export function ListingExplorer({ items, categories, labels, cta, columns = 3, a
   }
 
   const gridClass = columns === 3
-    ? 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.74fr)]'
+    ? 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'
     : 'grid grid-cols-1 gap-6 md:grid-cols-2';
   const ctaWide = columns === 2 && filtered.length % 2 === 0;
   const ctaSpan = columns === 3 ? (filtered.length % 2 === 0 ? 'md:col-span-2 lg:col-span-1' : '') : ctaWide ? 'md:col-span-2' : '';
