@@ -1,13 +1,13 @@
 {
   "mode": "feature",
   "activeWorkItem": {
-    "type": "bug",
-    "slug": "products-card-layout-overlap",
+    "type": "feature",
+    "slug": "products-card-arrow-corner",
     "phaseTask": "closed",
     "step": "done",
     "status": "done",
     "journal": null,
-    "note": "CR-047 đóng 2026-12-09: lưới /products 3 cột đều + tách ảnh điện thoại khỏi cột chữ. Reviewer PASS, không bump spec."
+    "note": "CR-048 đóng 2026-12-09: thẻ ảnh phone ở /products đưa nút mũi tên xuống góc phải dưới; thẻ window/photo giữ nguyên. Review round 2 PASS, không bump spec."
   },
   "features": [
     {
@@ -1782,6 +1782,26 @@
       },
       "scopeVersion": 63,
       "doneAt": "2026-11-09"
+    },
+    {
+      "slug": "products-card-arrow-corner",
+      "title": "Trang Sản phẩm: dời nút mũi tên trong thẻ xuống góc phải dưới",
+      "type": "MODIFY",
+      "status": "done",
+      "changeFile": "spec/changes/archive/2026-12-09-products-card-arrow-corner.md",
+      "related": "CR-048",
+      "tasks": {
+        "phase-1-task-01": "done"
+      },
+      "attempt": 0,
+      "updatedAt": "2026-12-09",
+      "reviewer": {
+        "verdict": "PASS",
+        "level": "STRICT",
+        "round": 2,
+        "report": ".context/review-reports/feature-products-card-arrow-corner-phase-1-task-01-round-2-review.md"
+      },
+      "doneAt": "2026-12-09"
     }
   ],
   "bugs": [

@@ -64,6 +64,11 @@ export function ListingCard({ item, style }: { item: ListingItem; style?: CSSPro
   const theme = listingThemes[item.theme];
   const hasMedia = item.media != null;
   const isPhoto = item.media?.kind === 'photo';
+  const isPhone = item.media?.kind === 'phone';
+  // Ảnh cửa sổ: cả cột nội dung hẹp 50% (khung ảnh lan xuống đáy thẻ). Ảnh điện thoại: chỉ chữ + chip hẹp 60%,
+  // hàng dưới trải hết thẻ để nút mũi tên nằm góc phải dưới (dưới điện thoại còn trống).
+  const columnWidth = hasMedia && !isPhoto && !isPhone ? 'sm:max-w-[50%]' : '';
+  const textWidth = isPhone ? 'sm:max-w-[60%]' : '';
 
   return (
     <CardLink
@@ -73,30 +78,32 @@ export function ListingCard({ item, style }: { item: ListingItem; style?: CSSPro
       style={style}
     >
       {isPhoto && item.media && <CardMedia glow={theme.glow} media={item.media} />}
-      <div className={`relative z-10 flex flex-1 flex-col p-6 sm:p-7 ${hasMedia && !isPhoto ? (item.media?.kind === 'phone' ? 'sm:max-w-[60%]' : 'sm:max-w-[50%]') : ''}`}>
-        <div className="flex flex-wrap items-center gap-3">
-          <span aria-hidden="true" className={`flex size-14 shrink-0 items-center justify-center rounded-[18px] text-white ring-1 ring-white/40 ${theme.tile}`}>
-            <ListingIcon className="size-7" name={item.icon} strokeWidth={2} />
-          </span>
-          {item.status && (
-            <span className={`inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-medium shadow-xs ${theme.ink}`}>
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-              {item.status}
+      <div className={`relative z-10 flex flex-1 flex-col p-6 sm:p-7 ${columnWidth}`}>
+        <div className={textWidth}>
+          <div className="flex flex-wrap items-center gap-3">
+            <span aria-hidden="true" className={`flex size-14 shrink-0 items-center justify-center rounded-[18px] text-white ring-1 ring-white/40 ${theme.tile}`}>
+              <ListingIcon className="size-7" name={item.icon} strokeWidth={2} />
             </span>
-          )}
+            {item.status && (
+              <span className={`inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-medium shadow-xs ${theme.ink}`}>
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+                {item.status}
+              </span>
+            )}
+          </div>
+          <h3 className="mt-5 text-[1.375rem] font-bold leading-tight tracking-[-0.01em]">{item.title}</h3>
+          {item.subtitle && <p className="mt-1.5 font-medium leading-snug text-text-primary/85">{item.subtitle}</p>}
+          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-text-secondary">{item.description}</p>
         </div>
-        <h3 className="mt-5 text-[1.375rem] font-bold leading-tight tracking-[-0.01em]">{item.title}</h3>
-        {item.subtitle && <p className="mt-1.5 font-medium leading-snug text-text-primary/85">{item.subtitle}</p>}
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-text-secondary">{item.description}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           {item.chips.length > 0 && (
-            <ul className="flex min-w-0 flex-1 flex-wrap gap-2">
+            <ul className={`flex min-w-0 flex-1 flex-wrap gap-2 ${textWidth}`}>
               {item.chips.map((chip) => (
                 <li className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${theme.chip}`} key={chip}>{chip}</li>
               ))}
             </ul>
           )}
-          <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-text-primary shadow-[0_8px_18px_-8px_rgb(15_40_60/0.4)] transition-[background-color,color,transform] duration-base group-hover:translate-x-0.5 group-hover:bg-primary group-hover:text-white">
+          <span aria-hidden="true" className={`${isPhone ? 'ml-auto ' : ''}flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-text-primary shadow-[0_8px_18px_-8px_rgb(15_40_60/0.4)] transition-[background-color,color,transform] duration-base group-hover:translate-x-0.5 group-hover:bg-primary group-hover:text-white`}>
             <ListingIcon className="size-5" name="arrow" strokeWidth={2} />
           </span>
         </div>
